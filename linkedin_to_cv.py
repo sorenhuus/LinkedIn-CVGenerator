@@ -10,11 +10,14 @@ MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", 
 
 
 def field(row, *names):
-    """First non-empty value among possible column names (LinkedIn has renamed some over time)."""
+    """First non-empty value among possible column names (LinkedIn has renamed some over time).
+
+    LinkedIn's export turns line breaks into two or more spaces, so those become line breaks again.
+    """
     for n in names:
         v = row.get(n)
         if v not in (None, ""):
-            return str(v).strip()
+            return re.sub(r" {2,}", "\n", str(v).replace("\r", "")).strip()
     return ""
 
 
