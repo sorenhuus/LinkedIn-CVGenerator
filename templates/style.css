@@ -90,4 +90,8 @@ h2 {
 .tech { color: var(--muted); font-size: 8.6pt; }
 
 .earlier { list-style: none; padding: 0; margin: 0; }
-.earlier li { display: flex; justify-content: space-between; gap: 4mm; margin-bottom: 1mm; }
+.earlier li { margin-bottom: 1mm; }
+.earlier .row { display: flex; justify-content: space-between; gap: 4mm; }
+
+/* Keeps a heading with the first entry under it, and a company with its first role. */
+.keep { break-inside: avoid; }

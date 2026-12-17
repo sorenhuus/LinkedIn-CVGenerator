@@ -53,29 +53,33 @@
   </section>{% endif %}
 
   <section>
-    <h2>Experience</h2>
-    {% for job in experience if job.show and job.detail == 'full' %}
+    {# A heading never ends a page on its own: each heading is kept together with the first entry under it,
+       and a company name with its first role (the .keep blocks do not break across pages). #}
+    {% set full_jobs = experience | selectattr('show') | selectattr('detail', 'equalto', 'full') | list %}
+    {% for job in full_jobs %}
     <div class="job">
-      <div class="company">{{ job.company }}{% if job.location %} <span>· {{ job.location }}</span>{% endif %}</div>
       {% for r in job.roles %}
+      {% if loop.first %}<div class="keep">{% if loop.first and job == full_jobs[0] %}<h2>Experience</h2>{% endif %}
+      <div class="company">{{ job.company }}{% if job.location %} <span>· {{ job.location }}</span>{% endif %}</div>{% endif %}
       <div class="role">
         <div class="role-head"><strong>{{ r.title }}</strong><span class="period">{{ r.period }}</span></div>
         {% if r.description %}<p>{{ r.description }}</p>{% endif %}
         {% if r.technologies %}<p class="tech"><em>Technologies:</em> {{ r.technologies }}</p>{% endif %}
       </div>
+      {% if loop.first %}</div>{% endif %}
       {% endfor %}
     </div>
     {% endfor %}
   </section>
 
-  {% set earlier = experience | selectattr('show') | selectattr('detail', 'equalto', 'short') | list %}
+  {% set earlier = [] %}
+  {% for job in experience if job.show and job.detail == 'short' %}{% for r in job.roles %}{% set _ = earlier.append((r, job)) %}{% endfor %}{% endfor %}
   {% if earlier %}
   <section>
-    <h2>Earlier experience</h2>
     <ul class="earlier">
-    {% for job in earlier %}{% for r in job.roles %}
-      <li><span><strong>{{ r.title }}</strong>, {{ job.company }}</span><span class="period">{{ r.period }}</span></li>
-    {% endfor %}{% endfor %}
+    {% for r, job in earlier %}
+      <li{% if loop.first %} class="keep"{% endif %}>{% if loop.first %}<h2>Earlier experience</h2>{% endif %}<div class="row"><span><strong>{{ r.title }}</strong>, {{ job.company }}</span><span class="period">{{ r.period }}</span></div></li>
+    {% endfor %}
     </ul>
   </section>
   {% endif %}
@@ -83,9 +87,9 @@
   {% set shown_projects = projects | selectattr('show') | list %}
   {% if shown_projects %}
   <section>
-    <h2>Projects &amp; open source</h2>
     {% for p in shown_projects %}
-    <div class="role">
+    <div class="role keep">
+      {% if loop.first %}<h2>Projects &amp; open source</h2>{% endif %}
       <div class="role-head"><strong>{% if p.link %}<a href="{{ p.link }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</strong><span class="period">{{ p.period }}</span></div>
       <p>{{ p.description }}</p>
       {% if p.technologies %}<p class="tech"><em>Technologies:</em> {{ p.technologies }}</p>{% endif %}
