@@ -14,9 +14,7 @@
     <p>{{ person.location }}</p>
     <p><a href="mailto:{{ person.email }}">{{ person.email }}</a></p>
     {% if person.linkedin %}<p><a href="{{ person.linkedin }}">{{ person.linkedin | replace('https://www.', '') }}</a></p>{% endif %}
-    {% if person.github %}<p><a href="{{ person.github }}">{{ person.github | replace('https://', '') }}</a></p>{% endif %}
-    {% if person.company %}<p>{{ person.company }}</p>{% endif %}
-  </section>
+      </section>
 
   <section>
     <h3>Skills</h3>
@@ -26,7 +24,7 @@
   <section>
     <h3>Certifications</h3>
     <ul class="certs">
-    {% for c in certifications if c.show %}
+    {% for c in certifications %}
       <li><strong>{{ c.name | replace('Microsoft Certified: ', '') | replace('HashiCorp Certified: ', 'HashiCorp ') }}</strong><span>{{ c.issued }}</span></li>
     {% endfor %}
     </ul>
@@ -46,20 +44,19 @@
 <main>
   <header>
     <h1>{{ person.name }}</h1>
-    <p class="title">{{ person.title }}</p>
-    {% if person.tagline %}<p class="tagline">{{ person.tagline }}</p>{% endif %}
+    {% if person.headline %}<p class="title">{{ person.headline }}</p>{% endif %}
   </header>
 
-  <section class="profile">
+  {% if summary %}<section class="profile">
     <h2>Profile</h2>
-    {% for para in profile.strip().split('\n\n') %}<p>{{ para }}</p>{% endfor %}
-  </section>
+    {% for para in summary.split('\n') if para.strip() %}<p>{{ para }}</p>{% endfor %}
+  </section>{% endif %}
 
   <section>
     <h2>Experience</h2>
     {% for job in experience if job.show and job.detail == 'full' %}
     <div class="job">
-      <div class="company">{{ job.company }}{% if job.type %} <span>· {{ job.type }}</span>{% endif %}{% if job.location %} <span>· {{ job.location }}</span>{% endif %}</div>
+      <div class="company">{{ job.company }}{% if job.location %} <span>· {{ job.location }}</span>{% endif %}</div>
       {% for r in job.roles %}
       <div class="role">
         <div class="role-head"><strong>{{ r.title }}</strong><span class="period">{{ r.period }}</span></div>

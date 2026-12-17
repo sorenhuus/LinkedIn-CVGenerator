@@ -1,0 +1,24 @@
+# Your choices for the CV. No CV text lives here: every word comes from LinkedIn.
+# Names below are matched as "contains", case-insensitive.
+
+photo: photo.jpg                          # put it next to this file; missing = no photo
+linkedin_url: https://www.linkedin.com/in/sorenhuus   # not in LinkedIn's export, so it is set here
+
+skills:
+  max: 15
+  first: [Microsoft Azure, DevOps, Terraform]   # shown first, in this order
+  hide: []
+
+certifications:
+  max: 5
+  order: [Solutions Architect Expert, DevOps Engineer Expert]   # these first, the rest newest first
+  hide: [Administrator Associate]
+
+experience:
+  full_detail_since: 2019   # companies with a role starting this year or later get full text;
+                            # older ones become one line under "Earlier experience"
+  hide: []                  # e.g. ["Silkeborg Tekniske Skole"]
+
+projects:
+  order: [azapi]            # these first, the rest newest first
+  hide: []
