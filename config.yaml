@@ -21,4 +21,4 @@ experience:
 
 projects:
   order: [azapi]            # these first, the rest newest first
-  hide: []
+  hide: [r6-broadcast]
