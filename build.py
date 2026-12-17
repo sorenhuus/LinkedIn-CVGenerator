@@ -202,7 +202,7 @@ def build_docx(cv):
                 line(f"{r['title']}, {job['company']}", r.get("period"))
 
     if cv["projects"]:
-        heading("Projects & open source")
+        heading("Projects")
         for pr in cv["projects"]:
             line(pr["name"], pr.get("period"), bold=True)
             if pr.get("description"):

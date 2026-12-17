@@ -89,7 +89,7 @@
   <section>
     {% for p in shown_projects %}
     <div class="role keep">
-      {% if loop.first %}<h2>Projects &amp; open source</h2>{% endif %}
+      {% if loop.first %}<h2>Projects</h2>{% endif %}
       <div class="role-head"><strong>{% if p.link %}<a href="{{ p.link }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</strong><span class="period">{{ p.period }}</span></div>
       <p>{{ p.description }}</p>
       {% if p.technologies %}<p class="tech"><em>Technologies:</em> {{ p.technologies }}</p>{% endif %}
