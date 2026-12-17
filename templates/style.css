@@ -95,3 +95,6 @@ h2 {
 
 /* Keeps a heading with the first entry under it, and a company with its first role. */
 .keep { break-inside: avoid; }
+
+/* Project titles that are links look like the other titles but stay clickable. */
+.role-head a { color: inherit; }
