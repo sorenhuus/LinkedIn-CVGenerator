@@ -1,0 +1,93 @@
+/* Colors and fonts live here: change them and every output follows. */
+:root {
+  --accent: #0b5cad;
+  --ink: #1d2430;
+  --muted: #5b6573;
+  --side-bg: #f1f4f8;
+  --rule: #d5dbe3;
+}
+
+@page { size: A4; margin: 12mm 0; }
+@page :first { margin-top: 0; }
+
+html { background: linear-gradient(to right, var(--side-bg) 62mm, #fff 62mm); }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 9.6pt;
+  line-height: 1.42;
+  color: var(--ink);
+  display: grid;
+  grid-template-columns: 62mm 1fr;
+}
+
+a { color: var(--accent); text-decoration: none; }
+
+.side {
+  padding: 14mm 7mm 12mm 9mm;
+  font-size: 8.8pt;
+}
+
+.photo {
+  display: block;
+  width: 38mm;
+  height: 38mm;
+  object-fit: cover;
+  border-radius: 50%;
+  margin: 0 auto 7mm;
+  border: 2px solid #fff;
+}
+
+.side section { margin-bottom: 6mm; }
+.side p { margin: 0 0 1.4mm; overflow-wrap: anywhere; }
+
+h3 {
+  font-size: 8.4pt;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--accent);
+  margin: 0 0 2.2mm;
+}
+
+.tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 1.4mm; }
+.tags li { background: #fff; border: 1px solid var(--rule); border-radius: 3px; padding: .4mm 1.8mm; }
+
+.certs { list-style: none; padding: 0; margin: 0; }
+.certs li { margin-bottom: 2mm; }
+.certs span { display: block; color: var(--muted); font-size: 8pt; }
+
+main { padding: 14mm 13mm 0 11mm; }
+
+header { margin-bottom: 6mm; }
+h1 { font-size: 22pt; margin: 0; letter-spacing: -.01em; }
+.title { font-size: 12pt; color: var(--accent); margin: 1mm 0 0; font-weight: 600; }
+.tagline { color: var(--muted); margin: 1mm 0 0; }
+
+h2 {
+  font-size: 10.5pt;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--accent);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 1mm;
+  margin: 6mm 0 3mm;
+  break-after: avoid;
+}
+
+.profile p { margin: 0 0 2mm; }
+
+.job { margin-bottom: 4mm; }
+.company { font-size: 10.5pt; font-weight: 700; margin-bottom: 1.5mm; break-after: avoid; }
+.company span { font-weight: 400; color: var(--muted); font-size: 9pt; }
+
+.role { margin: 0 0 3mm; break-inside: avoid; }
+.role-head { display: flex; justify-content: space-between; gap: 4mm; }
+.period { color: var(--muted); white-space: nowrap; font-size: 8.8pt; }
+.role p { margin: .8mm 0 0; }
+.tech { color: var(--muted); font-size: 8.6pt; }
+
+.earlier { list-style: none; padding: 0; margin: 0; }
+.earlier li { display: flex; justify-content: space-between; gap: 4mm; margin-bottom: 1mm; }

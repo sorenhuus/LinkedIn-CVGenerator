@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CV - {{ person.name }}</title>
+<style>{{ css }}</style>
+</head>
+<body>
+<aside class="side">
+  {% if photo %}<img class="photo" src="{{ photo }}" alt="{{ person.name }}">{% endif %}
+
+  <section>
+    <h3>Contact</h3>
+    <p>{{ person.location }}</p>
+    <p><a href="mailto:{{ person.email }}">{{ person.email }}</a></p>
+    {% if person.linkedin %}<p><a href="{{ person.linkedin }}">{{ person.linkedin | replace('https://www.', '') }}</a></p>{% endif %}
+    {% if person.github %}<p><a href="{{ person.github }}">{{ person.github | replace('https://', '') }}</a></p>{% endif %}
+    {% if person.company %}<p>{{ person.company }}</p>{% endif %}
+  </section>
+
+  <section>
+    <h3>Skills</h3>
+    <ul class="tags">{% for s in skills %}<li>{{ s }}</li>{% endfor %}</ul>
+  </section>
+
+  <section>
+    <h3>Certifications</h3>
+    <ul class="certs">
+    {% for c in certifications if c.show %}
+      <li><strong>{{ c.name | replace('Microsoft Certified: ', '') | replace('HashiCorp Certified: ', 'HashiCorp ') }}</strong><span>{{ c.issued }}</span></li>
+    {% endfor %}
+    </ul>
+  </section>
+
+  <section>
+    <h3>Languages</h3>
+    {% for l in languages %}<p>{{ l }}</p>{% endfor %}
+  </section>
+
+  <section>
+    <h3>Education</h3>
+    {% for e in education %}<p><strong>{{ e.school }}</strong><br>{{ e.degree }} · {{ e.period }}</p>{% endfor %}
+  </section>
+</aside>
+
+<main>
+  <header>
+    <h1>{{ person.name }}</h1>
+    <p class="title">{{ person.title }}</p>
+    {% if person.tagline %}<p class="tagline">{{ person.tagline }}</p>{% endif %}
+  </header>
+
+  <section class="profile">
+    <h2>Profile</h2>
+    {% for para in profile.strip().split('\n\n') %}<p>{{ para }}</p>{% endfor %}
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    {% for job in experience if job.show and job.detail == 'full' %}
+    <div class="job">
+      <div class="company">{{ job.company }}{% if job.type %} <span>· {{ job.type }}</span>{% endif %}{% if job.location %} <span>· {{ job.location }}</span>{% endif %}</div>
+      {% for r in job.roles %}
+      <div class="role">
+        <div class="role-head"><strong>{{ r.title }}</strong><span class="period">{{ r.period }}</span></div>
+        {% if r.description %}<p>{{ r.description }}</p>{% endif %}
+        {% if r.technologies %}<p class="tech"><em>Technologies:</em> {{ r.technologies }}</p>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </section>
+
+  {% set earlier = experience | selectattr('show') | selectattr('detail', 'equalto', 'short') | list %}
+  {% if earlier %}
+  <section>
+    <h2>Earlier experience</h2>
+    <ul class="earlier">
+    {% for job in earlier %}{% for r in job.roles %}
+      <li><span><strong>{{ r.title }}</strong>, {{ job.company }}</span><span class="period">{{ r.period }}</span></li>
+    {% endfor %}{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% set shown_projects = projects | selectattr('show') | list %}
+  {% if shown_projects %}
+  <section>
+    <h2>Projects &amp; open source</h2>
+    {% for p in shown_projects %}
+    <div class="role">
+      <div class="role-head"><strong>{% if p.link %}<a href="{{ p.link }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</strong><span class="period">{{ p.period }}</span></div>
+      <p>{{ p.description }}</p>
+      {% if p.technologies %}<p class="tech"><em>Technologies:</em> {{ p.technologies }}</p>{% endif %}
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+</main>
+</body>
+</html>

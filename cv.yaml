@@ -1,0 +1,252 @@
+# The single source of truth for the CV.
+# Edit this file, run `python build.py`, and the PDF, Word and HTML versions are made from it.
+#
+# Every certification, role and project has `show: true/false`, so you choose what goes in
+# without deleting anything. The order in this file is the order in the CV.
+
+person:
+  name: Søren Huus Rasmussen
+  title: Freelance Azure Cloud Solutions Architect
+  tagline: Terraform · DevOps · FinOps · Platform Engineering
+  location: Copenhagen, Denmark
+  email: sorenhuus@gmail.com
+  linkedin: https://www.linkedin.com/in/sorenhuus
+  github: https://github.com/sorenhuus
+  company: Huus Consulting ApS
+  photo: photo.jpg          # put your photo next to this file; leave it out and the CV is built without one
+
+profile: |
+  Azure Cloud Solutions Architect with 20+ years in infrastructure, the last six focused on
+  Azure platforms, Terraform and DevOps, mostly in regulated financial services: Nordea,
+  Topdanmark, Alm. Brand, BEC and AkademikerPension.
+
+  I design and build enterprise-scale landing zones, automate everything as code, and keep
+  platforms secure and cost-efficient after go-live. Recent work covers FinOps, Terraform
+  drift remediation and a secure Microsoft Fabric data platform. I contribute to open source
+  and build AI-assisted side projects with Claude Code.
+
+skills:
+  - Microsoft Azure
+  - Terraform
+  - Azure DevOps
+  - DevOps & CI/CD
+  - Infrastructure as Code
+  - Cloud Architecture
+  - FinOps
+  - Zero Trust
+  - Microsoft Fabric
+  - Microsoft Sentinel
+  - Azure Virtual Desktop
+  - GitHub Actions
+  - Bicep
+  - PowerShell
+
+certifications:
+  - name: "Microsoft Certified: Azure Solutions Architect Expert"
+    issued: Dec 2019
+    show: true
+  - name: "Microsoft Certified: DevOps Engineer Expert"
+    issued: Jul 2021
+    show: true
+  - name: "Microsoft Certified: Azure Security Engineer Associate"
+    issued: Dec 2019
+    show: true
+  - name: "Microsoft Certified: Azure Network Engineer Associate"
+    issued: May 2022
+    show: true
+  - name: "HashiCorp Certified: Terraform Associate"
+    issued: Apr 2022
+    show: true
+  - name: "Microsoft Certified: Azure Administrator Associate"
+    issued: Dec 2019
+    show: false
+
+languages:
+  - Danish (native)
+  - English (fluent)
+
+# detail: full  = title, dates, description and technologies
+# detail: short = one line under "Earlier experience"
+experience:
+  - company: Nordea
+    type: Freelance
+    location: Copenhagen · Hybrid
+    show: true
+    detail: full
+    roles:
+      - title: Azure Cloud Solutions Architect - Data Platform (Microsoft Fabric)
+        period: Nov 2026 - Present
+        description: Delivered a secure Microsoft Fabric data platform with ingestion, permissions and security for the data team.
+        technologies: Microsoft Fabric, Data Pipelines, Azure SQL, Microsoft Entra ID, Terraform, Azure DevOps
+      - title: Azure Cloud Solutions Architect - FinOps
+        period: Jan 2026 - Nov 2026
+        description: >-
+          Drove Azure cost optimization across the platform: right-sizing workloads, AVD usage and
+          licensing, Azure SQL Managed Instance and SQL Database optimization, reservations and savings
+          plans, subscription budgets and guardrails, and cost dashboards and reporting. Worked with
+          development teams on FinOps practices, improved CI/CD and infrastructure-as-code, remediated
+          Terraform state drift and provided 3rd level support to the DevOps team during the transition,
+          with handover through runbooks, diagrams and sessions.
+        technologies: Azure Cost Management, Azure SQL Managed Instance, Azure SQL Database, AVD, Azure Policy, Terraform, Azure DevOps, Microsoft Cloud Adoption Framework, FSI policies for Azure, bash, azcli
+      - title: Azure Cloud Solutions Architect - Platform Operations
+        period: Sep 2025 - Dec 2025
+        description: >-
+          Improved infrastructure deployment pipelines, resolved post-go-live monitoring (AMBA) issues,
+          tuned Azure Sentinel for better threat detection, began cost optimization and documented
+          architecture and processes.
+        technologies: Terraform, Azure DevOps, Azure Monitor Baseline Alerts (AMBA), Azure Sentinel, AVD, Microsoft Cloud Adoption Framework, FSI policies for Azure, bash, azcli
+      - title: Azure Cloud Solutions Architect - HyperCare
+        period: Jun 2025 - Aug 2025
+        description: >-
+          Supported platform and application teams after go-live with troubleshooting, post-live changes
+          and new landing zones. Infrastructure pipelines and application infrastructure in Terraform,
+          plus workshops and knowledge transfer.
+        technologies: Terraform, Azure DevOps, Azure SQL Managed Instance, Azure Container Apps, Application Gateway, API Management, Microsoft Cloud Adoption Framework, FSI policies for Azure, bash, azcli, Azure Sentinel, AVD
+
+  - company: Topdanmark
+    type: Freelance
+    location: Ballerup · Hybrid
+    show: true
+    detail: full
+    roles:
+      - title: Azure Cloud Solutions Architect - Technical Lead
+        period: Dec 2022 - Jun 2025
+        description: >-
+          Leading Azure Enterprise Scale platform design and implementation, CI/CD design and
+          implementation, documentation, alignment with technical teams, automated tests, deployment of
+          subscriptions and resources.
+        technologies: Terraform, Azure DevOps, Microsoft Cloud Adoption Framework, FSI policies for Azure, bash, azcli, Azure Sentinel
+
+  - company: Alm. Brand
+    type: Freelance
+    show: true
+    detail: full
+    roles:
+      - title: Azure Cloud Solutions Architect
+        period: Nov 2021 - Nov 2022
+        description: >-
+          Designing and implementing a platform in Azure based on Enterprise Scale and DevOps methods.
+          Spring Apps design and implementation, as well as various DevOps tasks.
+        technologies: GitLab, GitHub, GitHub Actions, Terraform, Terragrunt, azcli, bash, Scale sets, Virtual Machines, Virtual WAN, Spring Apps, App Services
+
+  - company: AkademikerPension
+    type: Freelance
+    show: true
+    detail: full
+    roles:
+      - title: Azure Architect
+        period: Oct 2021
+        description: Platform advice based on CAF and Enterprise Scale. Implementing pipelines for infrastructure and application deployment.
+        technologies: Azure DevOps, Scale sets, Bicep, PowerShell
+
+  - company: BEC Financial Technologies
+    type: Freelance
+    show: true
+    detail: full
+    roles:
+      - title: Cloud Specialist
+        period: Aug 2021 - Oct 2021
+        description: Designing and implementing a multi-tenant platform using CAF and Enterprise Scale. Writing Terraform modules and automated tests.
+        technologies: Azure, Azure DevOps, GitHub, Terraform, Terragrunt, Git, Python, Gherkin, Cucumber, Bicep, PowerShell, Pester
+
+  - company: IT Relation A/S
+    show: true
+    detail: full
+    roles:
+      - title: Microsoft Azure Specialist
+        period: Dec 2020 - Jul 2021
+        description: >-
+          FinTech: building a platform in Azure with very high automation and security requirements,
+          based on the Microsoft Cloud Adoption Framework and Enterprise Scale.
+        technologies: Azure (management groups, subscriptions, policies, Security Center, vNets, ExpressRoute, Azure Firewall), Terraform, Terragrunt, Azure DevOps, GitHub, CI/CD, Python, Gherkin, Cucumber, HashiCorp Sentinel
+
+  - company: Cloudeon
+    show: true
+    detail: full
+    roles:
+      - title: Cloud Specialist
+        period: Nov 2019 - Nov 2020
+        description: Analyzing on-prem workloads, designing new infrastructure and moving it to Azure. Coding Terraform modules and various platform automation.
+        technologies: Azure (Web Apps, VMs, vNets, Application Gateways, Storage, SQL, Logic Apps, Runbooks, Front Door), Terraform, Azure DevOps, CI/CD, PowerShell, Ansible, Git
+
+  - company: T26 Technology A/S (GlobalConnect)
+    show: true
+    detail: short
+    roles:
+      - title: Solutions Specialist - Automation
+        period: Jul 2016 - Oct 2019
+
+  - company: TDC Hosting
+    show: true
+    detail: short
+    roles:
+      - title: Technical Team Lead
+        period: Apr 2015 - Jun 2016
+      - title: Deployment Specialist
+        period: Jan 2010 - Apr 2015
+
+  - company: Columbus IT
+    show: true
+    detail: short
+    roles:
+      - title: Technical Consultant
+        period: Nov 2007 - May 2010
+
+  - company: TDC Hosting
+    show: true
+    detail: short
+    roles:
+      - title: Deployment Specialist
+        period: Jan 2005 - Oct 2007
+
+  - company: Columbus IT Partner
+    show: true
+    detail: short
+    roles:
+      - title: Technical Consultant
+        period: May 2003 - Jan 2005
+
+  - company: Silkeborg Tekniske Skole
+    show: true
+    detail: short
+    roles:
+      - title: System Administrator
+        period: Jun 2000 - May 2003
+
+projects:
+  - name: Open-source contribution - Azure/terraform-provider-azapi
+    period: 2026
+    link: https://github.com/Azure/terraform-provider-azapi/pull/1065
+    description: >-
+      Merged feature in Microsoft's official AzAPI Terraform provider: added resource_group_id to the
+      parse_resource_id function (PR #1065).
+    technologies: Go, Terraform Plugin Framework, Azure Resource Manager, Claude Code
+    show: true
+  - name: Guitar Practice App (Android)
+    period: 2026 - Present
+    description: >-
+      Android app where an in-app AI builds practice routines from the user's prompt, with on-device
+      listening and per-string feedback. A side project trains a model on 6,400+ recorded strums.
+      Built with agentic AI development.
+    technologies: Kotlin, Jetpack Compose, Gemini API, Python, machine learning, Claude Code
+    show: true
+  - name: r6-broadcast - AI casters for Rainbow Six Siege
+    period: 2026
+    link: https://github.com/sorenhuus/r6-broadcast
+    description: >-
+      Turns a recorded match into a TV-style broadcast: OCR finds events, Claude writes commentary,
+      Azure TTS voices two casters, ffmpeg edits highlights.
+    technologies: Python, Claude API, Azure AI Speech, Terraform, ffmpeg
+    show: true
+  - name: BigTrouble - multiplayer RPG
+    period: 2018 - Present
+    description: >-
+      MMO-style multiplayer RPG with tank/healer roles and threat-based enemy AI, with a testable game
+      core and a multi-process test harness.
+    technologies: Unity, C#, Photon Bolt, Python, Claude Code
+    show: true
+
+education:
+  - school: EUC Syd
+    degree: IT-Supporter
+    period: 1997 - 2000
